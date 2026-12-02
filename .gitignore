@@ -1,0 +1,12 @@
+# personal data and local environments must never be committed
+*.db
+*.log
+images/
+config.json
+.venv/
+venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+.env

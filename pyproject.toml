@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wallpaper-taste"
+version = "1.0.0"
+description = "A wallpaper changer that learns your taste from 1-5 star ratings."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["PyQt6>=6.4"]
+classifiers = [
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+]
+
+[project.scripts]
+wallpaper-taste = "wallpaper_taste.__main__:main"
+
+[project.gui-scripts]
+wallpaper-taste-gui = "wallpaper_taste.gui:main"
+
+[tool.setuptools]
+packages = ["wallpaper_taste"]
