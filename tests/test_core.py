@@ -8,14 +8,13 @@ from unittest import mock
 _tmp = tempfile.mkdtemp()
 os.environ["WALLPAPER_TASTE_HOME"] = _tmp
 
-from wallpaper_taste import autostart, rotate, setter, store  # noqa: E402
+from wallpaper_taste import autostart, paths, rotate, setter, store  # noqa: E402
 
 
 def fresh():
-    for f in Path(_tmp).glob("wallpapers.db"):
+    for f in paths.data_dir().glob("wallpapers.db"):
         f.unlink()
-    c = store.db()
-    return c
+    return store.db()
 
 
 def add(c, id_, tags, status="queued", rating=None):
@@ -88,7 +87,7 @@ class Platform(unittest.TestCase):
         add(c, "z", ["t"])
         row = c.execute("SELECT * FROM images WHERE id='z'").fetchone()
         self.assertEqual(row["path"], "z.jpg")
-        self.assertEqual(store.image_path(row).parent.parent, Path(_tmp))
+        self.assertEqual(store.image_path(row).parent.parent, paths.data_dir())
 
     def test_linux_setter_picks_desktop_tool(self):
         with mock.patch("sys.platform", "linux"), \

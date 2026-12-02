@@ -7,7 +7,9 @@ from PyQt6.QtGui import QColor, QGuiApplication
 from PyQt6.QtWidgets import (QApplication, QGraphicsDropShadowEffect, QHBoxLayout, QPushButton,
                              QVBoxLayout, QWidget)
 
-from . import config, rotate, store
+from . import config, idle, rotate, store
+from .screensaver import Screensaver
+from .settings import SettingsDialog
 
 APP_ID = "wallpaper-taste"
 STYLE = """
@@ -30,6 +32,7 @@ class Voter(QWidget):
         self.rating = 0
         self.waiting = False
         self._drag = None
+        self.setWindowTitle("Wallpaper Taste voter")  # (the KDE rule matches this exactly)
         self.setWindowFlags(Qt.WindowType.FramelessWindowHint |
                             Qt.WindowType.WindowStaysOnBottomHint |  # above wallpaper, under windows
                             Qt.WindowType.Tool)                      # no taskbar entry
@@ -57,6 +60,7 @@ class Voter(QWidget):
             row.addWidget(b)
             self.stars.append(b)
         self.skip_btn = self._tool("▶", "Next wallpaper (after you've voted)", self.skip, row)
+        self.gear_btn = self._tool("⚙", "Settings", self.open_settings, row)
         self.lock_btn = self._tool("", "Lock / unlock position", self.toggle_lock, row)
         v.addLayout(row)
         self.refresh_lock()
@@ -69,6 +73,11 @@ class Voter(QWidget):
         self.tick_timer.timeout.connect(self.tick)
         self.tick_timer.start(5 * 60 * 1000)
         QTimer.singleShot(3000, self.tick)
+        self.saver = Screensaver(self)
+        self.idle = idle.IdleWatcher(self)
+        self.idle.idled.connect(self.on_idle)
+        self.idle.resumed.connect(self.saver.stop)
+        self.apply_config()
 
     def _tool(self, text, tip, slot, row):
         b = QPushButton(text)
@@ -77,6 +86,30 @@ class Voter(QWidget):
         b.clicked.connect(slot)
         row.addWidget(b)
         return b
+
+    # --- settings / screensaver ---
+    def open_settings(self):
+        dlg = SettingsDialog(self, self.idle.supported, on_preview=self.preview_saver)
+        if dlg.exec():
+            config.save(dlg.values())
+            self.apply_config()
+
+    def apply_config(self):
+        self.cfg = config.load()
+        if self.cfg["screensaver"]:
+            self.idle.start(self.cfg["screensaver_idle_minutes"])
+        else:
+            self.idle.stop()
+        self.c = store.db()
+        rotate.prune(self.c, self.cfg["max_images"])
+        self.refresh_nav()
+
+    def on_idle(self):
+        if self.cfg["screensaver"]:
+            self.saver.start()
+
+    def preview_saver(self):
+        self.saver.start()
 
     # --- schedule ---
     def tick(self):
@@ -174,6 +207,7 @@ class Voter(QWidget):
 
     def refresh_lock(self):
         self.lock_btn.setText("🔒" if self.locked else "🔓")
+        self.gear_btn.setVisible(not self.locked)  # settings only while unlocked
         # box only while unlocked; when locked just floating stars with a soft shadow
         bg = "transparent" if self.locked else "rgba(20,20,26,235)"
         self.inner.setStyleSheet(STYLE.replace("%BG%", bg))

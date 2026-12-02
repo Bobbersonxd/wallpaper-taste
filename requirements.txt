@@ -1,1 +1,2 @@
 PyQt6>=6.4
+pywayland>=0.4.17; sys_platform == "linux"

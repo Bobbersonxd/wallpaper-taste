@@ -9,7 +9,7 @@ description = "A wallpaper changer that learns your taste from 1-5 star ratings.
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-dependencies = ["PyQt6>=6.4"]
+dependencies = ["PyQt6>=6.4", "pywayland>=0.4.17; sys_platform == 'linux'"]
 classifiers = [
   "Operating System :: Microsoft :: Windows",
   "Operating System :: MacOS",

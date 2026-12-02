@@ -1,6 +1,6 @@
 # Changes
 
-## 0.1.0 (not released yet)
+## 0.1.0 (pre-release)
 
 First public version.
 
@@ -14,4 +14,10 @@ First public version.
   candidates every 3 days; both run inside the app on every OS.
 - Windows, macOS, KDE, GNOME, Cinnamon, MATE, XFCE, sway, Hyprland, and
   feh/nitrogen wallpaper setting. Start-at-login with `wallpaper-taste install`.
+- ⚙ Settings window (while the bar is unlocked): wallpaper and fetch frequency, images per fetch,
+  storage limit (lowest-rated and oldest files are deleted first; taste data is kept).
+- Optional screensaver: fullscreen slideshow after being idle, on every monitor, using the same
+  ratings and taste as the wallpaper; press 1–5 to rate while it plays. Idle detection on
+  Windows, macOS, Wayland (ext-idle-notify), GNOME and X11. Off by default;
+  `wallpaper-taste install --screensaver` or the Settings checkbox turns it on.
 - Tested on Linux (KDE Plasma 6, Wayland). Windows and macOS are untested.

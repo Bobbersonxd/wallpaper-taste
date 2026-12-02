@@ -27,8 +27,41 @@ wallpaper-taste          # run it now
   you went back).
 - **Drag** the bar anywhere, then click **🔓** to lock it. The dark box only shows while unlocked.
 - The bar sits *above the wallpaper and desktop icons but below your windows*.
-- The wallpaper changes every 8 hours and new images are fetched every 3 days, by the voter itself
-  (so keep it running — `wallpaper-taste install` starts it at login).
+- **⚙ Settings** (appears while the bar is unlocked): how often the wallpaper changes, how often
+  new images are fetched, how many images to keep stored, and the screensaver options below.
+- By default the wallpaper changes every 8 hours and new images are fetched every 3 days, by the
+  voter itself (so keep it running — `wallpaper-taste install` starts it at login).
+- **Storage limit** (default 200 images): when it's exceeded, the lowest-rated and oldest pictures
+  are deleted first. Your current wallpaper, back/forward history and unseen queue are never
+  touched, and what you liked stays remembered even after the file is gone.
+
+## Screensaver (optional)
+
+A fullscreen slideshow that starts after you've been away, using **the same ratings and taste**
+as the wallpaper: 5-star pictures come up most, 1-star ones never, and unrated ones are chosen by
+how well their tags match what you like. It shows a different picture on each monitor and fades
+between them.
+
+- Turn it on in **⚙ Settings → Show a slideshow when I'm away**, or install with
+  `wallpaper-taste install --screensaver`. It's **off by default**.
+- Set how long you must be idle (default 10 minutes) and how long each picture stays (15 s).
+- **While it plays:** press **1–5** to rate the picture on screen (it counts like any other vote);
+  any other key, a click, or moving the mouse ends it.
+- `wallpaper-taste screensaver` runs it right now, and **Preview slideshow** in Settings does too.
+
+It's an app-driven screensaver: it runs inside the voter (which starts at login), so it doesn't
+replace your system's lock screen or power settings. Idle time comes from:
+
+| System | How idle time is detected |
+|---|---|
+| Windows | `GetLastInputInfo` |
+| macOS | IOKit (`ioreg`) |
+| KDE Plasma, sway, Hyprland, other Wayland | the compositor's `ext-idle-notify` protocol (via `pywayland`, installed automatically on Linux) |
+| GNOME | Mutter's idle monitor over D-Bus |
+| X11 | `xprintidle`, or libXss if installed |
+
+If your system can't report idle time, Settings says so and the slideshow won't start by itself,
+but `wallpaper-taste screensaver` still works.
 
 ## How it learns
 
@@ -49,7 +82,8 @@ wallpaper-taste          # run it now
 | `fetch` | download new candidates now |
 | `rotate` | change wallpaper now (works from cron / Task Scheduler / launchd) |
 | `taste` | show learned tags |
-| `install` / `uninstall` | start at login on/off |
+| `screensaver` | run the slideshow now |
+| `install` / `uninstall` | start at login on/off (`--screensaver` also turns the idle slideshow on/off) |
 | `path` | show where data is stored |
 
 ## Settings
@@ -57,8 +91,14 @@ wallpaper-taste          # run it now
 Optional `config.json` in the data folder:
 
 ```json
-{"rotate_hours": 8, "fetch_days": 3, "images_per_fetch": 8, "debug_log": false}
+{
+  "rotate_hours": 8, "fetch_days": 3, "images_per_fetch": 8, "max_images": 200,
+  "screensaver": false, "screensaver_idle_minutes": 10, "screensaver_slide_seconds": 15,
+  "debug_log": false
+}
 ```
+
+The ⚙ Settings window edits the same file.
 
 ## Where your data lives
 

@@ -94,5 +94,7 @@ def run(n=None):
         except Exception as e:
             print("download failed:", i, e, file=sys.stderr)
     store.set_meta(c, "last_fetch", time.time())
+    from . import rotate
+    rotate.prune(c)
     print(f"fetched {got} new wallpapers ({store.n_rated(c)} ratings, curation {st:.0%})")
     return got

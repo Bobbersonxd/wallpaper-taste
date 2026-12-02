@@ -35,6 +35,7 @@ def install_rule():
     _kw("--group", "General", "--key", "count", str(len(rules)))
     for k, v in {"Description": "Wallpaper Taste voter", "wmclass": "wallpaper-taste",
                  "wmclassmatch": "1", "wmclasscomplete": "false",
+                 "title": "Wallpaper Taste voter", "titlematch": "1",  # only the bar, not dialogs
                  "below": "true", "belowrule": "2", "above": "false", "aboverule": "2",
                  "skiptaskbar": "true", "skiptaskbarrule": "2",
                  "skippager": "true", "skippagerrule": "2",

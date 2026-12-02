@@ -106,3 +106,29 @@ def rotate_now():
     r = advance(c)
     store.set_meta(c, "last_rotate", time.time())
     return r
+
+
+def prune(c=None, keep=None):
+    """Delete image files beyond the storage limit (taste data is kept).
+
+    Lowest-rated and oldest go first. Never touches the current wallpaper, your back/forward
+    history, or images still waiting in the queue."""
+    c = c or store.db()
+    keep = keep or config.load()["max_images"]
+    rows = c.execute("SELECT * FROM images WHERE path != ''").fetchall()
+    if len(rows) <= keep:
+        return 0
+    hist, _ = _state(c)
+    protected = set(hist) | {store.get_meta(c, "current")}
+    victims = [r for r in rows if r["status"] != "queued" and r["id"] not in protected]
+    victims.sort(key=lambda r: (r["rating"] or 3, r["added"]))
+    removed = 0
+    for r in victims[: len(rows) - keep]:
+        try:
+            store.image_path(r).unlink()
+        except OSError:
+            pass
+        c.execute("UPDATE images SET path='' WHERE id=?", (r["id"],))
+        removed += 1
+    c.commit()
+    return removed

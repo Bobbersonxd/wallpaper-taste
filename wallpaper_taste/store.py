@@ -32,6 +32,10 @@ def image_path(row):
     return paths.img_dir() / row["path"]
 
 
+def has_file(row):
+    return bool(row["path"]) and image_path(row).exists()
+
+
 def get_meta(c, k, default=None):
     r = c.execute("SELECT v FROM meta WHERE k=?", (k,)).fetchone()
     return r["v"] if r else default
@@ -106,3 +110,22 @@ def next_queued(c):
         return random.choice(rows)
     w = tag_weights(c)
     return max(rows, key=lambda r: score(json.loads(r["tags"]), w))
+
+
+def pick_for_screensaver(c, exclude=()):
+    """Pick one image to show: same taste logic as the wallpaper, over images that have files.
+
+    Rated images count by their vote (5 stars most, 1 star never); unrated ones by how well
+    their tags match what you like. The more you've rated, the more it favours your taste."""
+    rows = [r for r in c.execute("SELECT * FROM images WHERE path != ''")
+            if r["rating"] != 1 and has_file(r)]
+    pool = [r for r in rows if r["id"] not in set(exclude)] or rows
+    if not pool:
+        return None
+    w = tag_weights(c)
+    k = 0.3 + strength(c)  # even early on, 5-star images are a bit more likely
+    weights = []
+    for r in pool:
+        v = RATING_VALUE[r["rating"]] if r["rating"] else score(json.loads(r["tags"]), w)
+        weights.append(math.exp(k * v))
+    return random.choices(pool, weights)[0]
