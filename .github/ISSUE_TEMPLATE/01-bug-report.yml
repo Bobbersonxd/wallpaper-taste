@@ -1,0 +1,30 @@
+name: Bug report
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `pip show wallpaper-taste`
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and desktop
+      placeholder: "Windows 11 / macOS 15 / Fedora KDE Plasma 6 (Wayland) / Ubuntu GNOME ..."
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Terminal output (if any)
+      description: Run `wallpaper-taste` from a terminal and paste what it prints. Remove anything personal.
+      render: text
