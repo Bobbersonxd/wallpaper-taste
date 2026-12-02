@@ -9,7 +9,7 @@ public API (safe-for-work only; no account or API key needed).
 
 ## Install
 
-Requires Python 3.9+.
+Requires Python 3.10+.
 
 ```bash
 pip install .            # from a clone of this repo

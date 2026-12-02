@@ -12,9 +12,17 @@ from wallpaper_taste import autostart, paths, rotate, setter, store  # noqa: E40
 
 
 def fresh():
-    for f in paths.data_dir().glob("wallpapers.db"):
+    """Empty the test data folder (tables are cleared rather than the file deleted: Windows
+    refuses to delete a SQLite file that's still open)."""
+    c = store.db()
+    c.executescript("DELETE FROM images; DELETE FROM meta;")
+    c.commit()
+    for f in paths.img_dir().glob("*"):
         f.unlink()
-    return store.db()
+    cfg = paths.data_dir() / "config.json"
+    if cfg.exists():
+        cfg.unlink()
+    return c
 
 
 def add(c, id_, tags, status="queued", rating=None):

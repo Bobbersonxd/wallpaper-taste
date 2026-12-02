@@ -16,7 +16,7 @@ follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Code changes
 
-- Python 3.9+, one dependency (PyQt6). Please don't add more without asking.
+- Python 3.10+, one dependency (PyQt6). Please don't add more without asking.
 - Run the tests before sending a pull request:
 
   ```bash

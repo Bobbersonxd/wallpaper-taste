@@ -7,7 +7,7 @@ name = "wallpaper-taste"
 version = "0.1.0"
 description = "A wallpaper changer that learns your taste from 1-5 star ratings."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = ["PyQt6>=6.4", "pywayland>=0.4.17; sys_platform == 'linux'"]
 classifiers = [
