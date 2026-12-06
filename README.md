@@ -1,8 +1,24 @@
+<p align="center">
+  <img src="docs/readme/header.png" alt="wallpaper-taste: rate your wallpaper, it learns your taste" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/Bobbersonxd/wallpaper-taste/releases"><img alt="Release" src="https://img.shields.io/github/v/release/Bobbersonxd/wallpaper-taste?include_prereleases&color=ffd54a&labelColor=141226"></a>
+  <a href="https://github.com/Bobbersonxd/wallpaper-taste/actions/workflows/ci.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/Bobbersonxd/wallpaper-taste/ci.yml?label=tests&labelColor=141226"></a>
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-7a2e6e?labelColor=141226">
+  <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-7a2e6e?labelColor=141226">
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-7a2e6e?labelColor=141226"></a>
+</p>
+
 # wallpaper-taste
 
 A tiny floating star bar on your desktop. Rate each wallpaper 1–5 stars; the app learns which
 tags you like and fetches more images like them. Rate something 1 star and the wallpaper changes
 right away.
+
+<p align="center">
+  <img src="docs/readme/how-it-learns.png" alt="You rate wallpapers with stars; it learns their tags and fetches more of what you like, keeping some random" width="100%">
+</p>
 
 Works on **Windows, macOS and Linux**. Wallpapers come from [Wallhaven](https://wallhaven.cc)'s
 public API (safe-for-work only; no account or API key needed).
